@@ -24,7 +24,7 @@ from pydantic import BaseModel, Field
 # ------------------------------------------------------------
 
 BASE_DIR = Path(__file__).resolve().parent          # папка backend/
-PROJECT_ROOT = BASE_DIR.parent                      # корень проекта
+PROJECT_ROOT = BASE_DIR                      # корень проекта
 DB_PATH = Path(os.getenv("DATABASE_PATH", str(BASE_DIR / "app.db")))
 
 # ------------------------------------------------------------
