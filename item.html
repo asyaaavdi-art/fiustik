@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Костюм — Фьюстик</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+
+    <header class="header">
+        <div class="header__inner">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Логотип Фьюстик" width="48" height="48">
+                <span class="logo__text">Фьюстик</span>
+            </a>
+            <nav class="nav" aria-label="Основная навигация">
+                <ul class="nav__list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="cart.html">Корзина</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="profile.html" id="nav-profile">Профиль</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="index.html">Главная</a>
+            <span> ✦ </span>
+            <a href="catalog.html">Каталог</a>
+            <span> ✦ </span>
+            <span id="crumb-name">…</span>
+        </nav>
+
+        <section class="product" aria-label="Костюм">
+            <div class="product__media">
+                <div class="product__photo-frame">
+                    <div class="photo-frame__side photo-frame__side--left">
+                        <span class="photo-frame__star">✦</span>
+                        <span class="photo-frame__line"></span>
+                    </div>
+                    <div class="product__images" id="product-images">
+                        <img class="product__image is-active" id="product-photo"
+                            src="images/logo.png" alt="Костюм для фигурного катания">
+                    </div>
+                    <div class="product__arrows" aria-label="Переключение фотографий">
+                        <button type="button" class="product__arrow" id="photo-prev" aria-label="Показать вид спереди">←</button>
+                        <span class="product__photo-count" id="photo-count" aria-live="polite">1 / 2</span>
+                        <button type="button" class="product__arrow" id="photo-next" aria-label="Показать вид сзади">→</button>
+                    </div>
+                    <p class="product__gallery-hint">Листайте фотографии стрелками, колёсиком мыши или свайпом</p>
+                    <div class="photo-frame__side photo-frame__side--right">
+                        <span class="photo-frame__line"></span>
+                        <span class="photo-frame__star">✦</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product__info">
+                <h1 class="product__title" id="product-title">Загружаем…</h1>
+                <p class="product__program" id="product-program"></p>
+                <p class="product__price" id="product-price"></p>
+                <div class="product__currency-row">
+                    <label for="currency-select">Показать цену в</label>
+                    <select id="currency-select" aria-label="Валюта цены">
+                        <option value="RUB">₽ Рубли</option>
+                        <option value="EUR">€ Евро</option>
+                        <option value="USD">$ Доллары</option>
+                    </select>
+                    <p class="product__currency" id="currency-price" aria-live="polite">Загружаем курс ЦБ РФ…</p>
+                </div>
+
+                <div class="product__sizes" id="size-picker" aria-label="Выбор размера"></div>
+                <p class="product__size-hint" id="size-hint" hidden>Выберите размер, чтобы добавить в корзину</p>
+
+                <div class="product__actions">
+                    <button type="button" class="button button--big" id="add-to-cart">В корзину</button>
+                    <button type="button" class="button button--outline" id="favorite-button">♡ В избранное</button>
+                </div>
+
+                <div class="product__full-description">
+                    <h2>О костюме</h2>
+                    <p id="product-description">Загружаем описание…</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="product__details">
+            <div class="product__details-grid">
+
+                <div class="product__block">
+                    <h2>Характеристики</h2>
+                    <table class="specs">
+                        <tbody id="specs-body"></tbody>
+                    </table>
+                </div>
+
+                <div class="product__block product__block--wide">
+                    <h2>Таблица размеров</h2>
+                    <table class="size-chart">
+                        <thead>
+                            <tr>
+                                <th>Размер</th>
+                                <th>Рост, см</th>
+                                <th>Грудь, см</th>
+                                <th>Талия, см</th>
+                                <th>Бёдра, см</th>
+                                <th>В наличии</th>
+                            </tr>
+                        </thead>
+                        <tbody id="size-chart-body"></tbody>
+                    </table>
+                </div>
+
+                <div class="product__block product__block--fit">
+                    <h2>Подбор размера по меркам</h2>
+                    <p class="fit__text">
+                        Введите мерки — подберём подходящий размер из таблицы.
+                        Достаточно хотя бы одного значения.
+                    </p>
+                    <form id="fit-form" class="fit__form" novalidate>
+                        <label class="fit__field">
+                            <span>Рост, см</span>
+                            <input type="number" name="height" min="80" max="200" inputmode="numeric">
+                            <small class="fit-error" data-fit-error="height"></small>
+                        </label>
+                        <label class="fit__field">
+                            <span>Грудь, см</span>
+                            <input type="number" name="chest" min="40" max="160" inputmode="numeric">
+                            <small class="fit-error" data-fit-error="chest"></small>
+                        </label>
+                        <label class="fit__field">
+                            <span>Талия, см</span>
+                            <input type="number" name="waist" min="40" max="140" inputmode="numeric">
+                            <small class="fit-error" data-fit-error="waist"></small>
+                        </label>
+                        <label class="fit__field">
+                            <span>Бёдра, см</span>
+                            <input type="number" name="hips" min="40" max="180" inputmode="numeric">
+                            <small class="fit-error" data-fit-error="hips"></small>
+                        </label>
+                        <div class="fit__submit">
+                            <button type="submit" class="button">Подобрать размер</button>
+                        </div>
+                    </form>
+                    <p class="fit__result" id="fit-result" hidden></p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__inner">
+
+            <div class="footer__col">
+                <p class="footer__brand">Фьюстик</p>
+                <p class="footer__slogan">Авторские костюмы для фигурного катания</p>
+            </div>
+
+            <div class="footer__col">
+                <p class="footer__title">Контакты</p>
+                <p>Санкт-Петербург, ул. Ледовая, 17, офис 3</p>
+                <p><a href="tel:+77771170707">+7 (777) 117-07-07</a></p>
+                <p><a href="mailto:hello@fustik.ru">hello@fustik.ru</a></p>
+            </div>
+
+            <div class="footer__col">
+                <p class="footer__title">Режим работы</p>
+                <p>Пн–Пт: 10:00 — 20:00</p>
+                <p>Сб: 11:00 — 18:00</p>
+                <p>Вс: выходной</p>
+            </div>
+
+            <div class="footer__col">
+                <p class="footer__title">Навигация</p>
+                <p><a href="index.html">Главная</a></p>
+                <p><a href="catalog.html">Каталог</a></p>
+                <p><a href="cart.html">Корзина</a></p>
+                <p><a href="contacts.html">Контакты</a></p>
+                <p><a href="profile.html">Профиль</a></p>
+            </div>
+
+        </div>
+
+        <div class="footer__bottom">
+            <p>© 2026 Фьюстик. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="item.js"></script>
+
+</body>
+
+</html>
